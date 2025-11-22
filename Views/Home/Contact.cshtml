@@ -1,0 +1,209 @@
+﻿@{
+    ViewBag.Title = "Liên hệ D&H Galaxy Tech";
+}
+
+<!DOCTYPE html>
+<html class="dark" lang="vi">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>@ViewBag.Title</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+    <style>
+        :root {
+            --primary: #4f46e5;--secondary: #d946ef;--accent: #22d3ee;
+        }
+        .galaxy-gradient-text {
+            background: linear-gradient(to right, var(--secondary), var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .galaxy-gradient-bg {
+            background: linear-gradient(to right, var(--secondary), var(--primary), var(--accent));
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "var(--primary)",
+                        "secondary": "var(--secondary)",
+                        "accent": "var(--accent)",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"]
+                    },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-black font-display text-gray-300">
+<div class="relative flex min-h-screen w-full flex-col">
+
+<!-- NAVIGATION HEADER -->
+<header class="z-50 w-full border-b border-white/10 bg-black/80 backdrop-blur-md sticky top-0">
+<div class="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8 py-3">
+<nav class="flex items-center gap-8">
+<a class="text-white/80 hover:text-white text-sm font-medium transition-colors" href="@Url.Action("Products", "Home")">Danh mục</a>
+<a class="text-white/80 hover:text-white text-sm font-medium transition-colors" href="@Url.Action("Products", "Home")">Ưu đãi</a>
+<a class="text-white/80 hover:text-white text-sm font-medium transition-colors" href="@Url.Action("Products", "Home")">Hàng mới</a>
+<a class="text-white/80 hover:text-white text-sm font-medium transition-colors" href="@Url.Action("About", "Home")">Về us</a>
+</nav>
+<div class="flex gap-2">
+<a href="@Url.Action("Cart", "Home")" class="flex items-center justify-center h-9 w-9 bg-white/5 hover:bg-white/10 rounded-lg transition-colors">
+<span class="material-symbols-outlined">shopping_bag</span>
+</a>
+</div>
+</div>
+</header>
+
+<main class="flex-1">
+<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
+
+<h1 class="text-4xl font-bold galaxy-gradient-text mb-8">Liên hệ D&H</h1>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+
+<!-- INFO -->
+<div>
+<h2 class="text-2xl font-bold text-white mb-6">Thông tin liên hệ</h2>
+
+<div class="space-y-6">
+<div>
+<h3 class="text-lg font-semibold text-white mb-2 flex items-center gap-2">
+<span class="material-symbols-outlined text-accent">location_on</span>
+Địa chỉ
+</h3>
+<p class="text-white/70">123 Đường Công nghệ, Quận Hoàn Kiếm, Hà Nội</p>
+</div>
+
+<div>
+<h3 class="text-lg font-semibold text-white mb-2 flex items-center gap-2">
+<span class="material-symbols-outlined text-accent">call</span>
+Hotline
+</h3>
+<p class="text-white/70">0123-456-789</p>
+</div>
+
+<div>
+<h3 class="text-lg font-semibold text-white mb-2 flex items-center gap-2">
+<span class="material-symbols-outlined text-accent">mail</span>
+Email
+</h3>
+<p class="text-white/70">support@dh.vn</p>
+</div>
+
+<div>
+<h3 class="text-lg font-semibold text-white mb-2 flex items-center gap-2">
+<span class="material-symbols-outlined text-accent">schedule</span>
+Giờ làm việc
+</h3>
+<div class="text-white/70 space-y-1">
+<p>Thứ Hai - Thứ Sáu: 09:00 - 18:00</p>
+<p>Thứ Bảy: 09:00 - 13:00</p>
+<p>Chủ Nhật: Nghỉ</p>
+</div>
+</div>
+</div>
+
+<div class="bg-white/5 rounded-xl p-6 border border-white/10 mt-8">
+<h3 class="text-lg font-bold text-white mb-4">Theo dõi chúng tôi</h3>
+<div class="flex gap-3">
+<button class="w-10 h-10 rounded-lg bg-white/10 hover:bg-accent/20 hover:text-accent transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined">facebook</span>
+</button>
+<button class="w-10 h-10 rounded-lg bg-white/10 hover:bg-accent/20 hover:text-accent transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined">mail</span>
+</button>
+<button class="w-10 h-10 rounded-lg bg-white/10 hover:bg-accent/20 hover:text-accent transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined">call</span>
+</button>
+</div>
+</div>
+</div>
+
+<!-- CONTACT FORM -->
+<div>
+<h2 class="text-2xl font-bold text-white mb-6">Gửi tin nhắn cho chúng tôi</h2>
+
+<form class="space-y-4">
+<div>
+<label class="block text-white text-sm font-semibold mb-2">Họ và tên</label>
+<input type="text" placeholder="Nguyễn Văn A" class="w-full px-4 py-2 bg-white/5 border border-white/10 rounded-lg text-white placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-primary"/>
+</div>
+
+<div>
+<label class="block text-white text-sm font-semibold mb-2">Email</label>
+<input type="email" placeholder="email@example.com" class="w-full px-4 py-2 bg-white/5 border border-white/10 rounded-lg text-white placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-primary"/>
+</div>
+
+<div>
+<label class="block text-white text-sm font-semibold mb-2">Số điện thoại</label>
+<input type="tel" placeholder="0123-456-789" class="w-full px-4 py-2 bg-white/5 border border-white/10 rounded-lg text-white placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-primary"/>
+</div>
+
+<div>
+<label class="block text-white text-sm font-semibold mb-2">Chủ đề</label>
+<select class="w-full px-4 py-2 bg-white/5 border border-white/10 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-primary">
+<option class="bg-black">Chọn chủ đề...</option>
+<option class="bg-black">Hỏi về sản phẩm</option>
+<option class="bg-black">Khiếu nại</option>
+<option class="bg-black">Góp ý</option>
+<option class="bg-black">Khác</option>
+</select>
+</div>
+
+<div>
+<label class="block text-white text-sm font-semibold mb-2">Nội dung</label>
+<textarea rows="5" placeholder="Viết nội dung tin nhắn của bạn..." class="w-full px-4 py-2 bg-white/5 border border-white/10 rounded-lg text-white placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-primary resize-none"></textarea>
+</div>
+
+<button type="submit" class="w-full galaxy-gradient-bg text-white font-bold py-3 rounded-lg hover:shadow-[0_0_20px_var(--accent)] transition-shadow">
+Gửi tin nhắn
+</button>
+
+<p class="text-white/60 text-sm text-center">
+Chúng tôi sẽ phản hồi trong vòng 24 giờ.
+</p>
+</form>
+</div>
+
+</div>
+
+</div>
+</main>
+
+<!-- FOOTER -->
+<footer class="bg-black border-t border-white/10 mt-16">
+<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+<div class="flex flex-col gap-2">
+<h3 class="font-bold text-white">D&H Galaxy Tech</h3>
+<p class="text-white/60 text-sm">Công nghệ tốt nhất, giá tốt nhất</p>
+</div>
+<div class="flex flex-col gap-2">
+<h3 class="font-bold text-white">Công ty</h3>
+<a href="@Url.Action("About", "Home")" class="text-white/60 hover:text-white text-sm transition-colors">Về D&H</a>
+<a href="@Url.Action("Contact", "Home")" class="text-white/60 hover:text-white text-sm transition-colors">Liên hệ</a>
+</div>
+<div class="flex flex-col gap-2">
+<h3 class="font-bold text-white">Hỗ trợ</h3>
+<p class="text-white/60 text-sm">Email: support@dh.vn</p>
+<p class="text-white/60 text-sm">Hotline: 0123-456-789</p>
+</div>
+</div>
+<div class="border-t border-white/10 pt-8 text-center text-white/50 text-sm">
+© 2024 D&H Galaxy Tech. All rights reserved.
+</div>
+</div>
+</footer>
+
+</div>
+</body>
+</html>

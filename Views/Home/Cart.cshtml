@@ -1,0 +1,164 @@
+@{
+    ViewBag.Title = "Gi? hàng";
+}
+
+@model List<WebApp1.Models.CartItem>
+
+<!DOCTYPE html>
+<html class="dark" lang="vi">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>@ViewBag.Title</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+    <style>
+        :root {
+            --primary: #4f46e5;--secondary: #d946ef;--accent: #22d3ee;
+        }
+        .galaxy-gradient-text {
+            background: linear-gradient(to right, var(--secondary), var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .galaxy-gradient-bg {
+            background: linear-gradient(to right, var(--secondary), var(--primary), var(--accent));
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "var(--primary)",
+                        "secondary": "var(--secondary)",
+                        "accent": "var(--accent)",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"]
+                    },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-black font-display text-gray-300">
+<div class="relative flex min-h-screen w-full flex-col">
+
+<!-- NAVIGATION HEADER -->
+<header class="z-50 w-full border-b border-white/10 bg-black/80 backdrop-blur-md sticky top-0">
+<div class="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8 py-3">
+<nav class="flex items-center gap-8">
+<a class="text-white/80 hover:text-white text-sm font-medium transition-colors" href="@Url.Action("Products", "Home")">Danh m?c</a>
+<a class="text-white/80 hover:text-white text-sm font-medium transition-colors" href="@Url.Action("Products", "Home")">Ýu ð?i</a>
+<a class="text-white/80 hover:text-white text-sm font-medium transition-colors" href="@Url.Action("Products", "Home")">Hàng m?i</a>
+<a class="text-white/80 hover:text-white text-sm font-medium transition-colors" href="@Url.Action("About", "Home")">V? us</a>
+</nav>
+<div class="flex gap-2">
+<a href="@Url.Action("Cart", "Home")" class="flex items-center justify-center h-9 w-9 bg-accent text-black rounded-lg transition-colors">
+<span class="material-symbols-outlined">shopping_bag</span>
+</a>
+</div>
+</div>
+</header>
+
+<main class="flex-1">
+<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
+
+<h1 class="text-4xl font-bold text-white mb-8">Gi? hàng c?a b?n</h1>
+
+@if(Model.Count == 0)
+{
+<div class="text-center py-16">
+<span class="material-symbols-outlined text-6xl text-white/30 block mb-4">shopping_cart</span>
+<p class="text-white/70 text-lg mb-6">Gi? hàng c?a b?n tr?ng</p>
+<a href="@Url.Action("Products", "Home")" class="inline-flex items-center gap-2 galaxy-gradient-bg text-white px-6 py-3 rounded-lg hover:shadow-[0_0_20px_var(--accent)] transition-shadow">
+<span>Ti?p t?c mua s?m</span>
+<span class="material-symbols-outlined">arrow_forward</span>
+</a>
+</div>
+}
+else
+{
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+<!-- CART ITEMS -->
+<div class="lg:col-span-2">
+<div class="space-y-4">
+@foreach(var item in Model)
+{
+<div class="bg-white/5 border border-white/10 rounded-lg p-4 flex gap-4">
+<img class="w-24 h-24 object-contain bg-white/5 rounded" src="@item.ImageUrl" alt="@item.ProductName"/>
+<div class="flex-1">
+<h3 class="text-white font-semibold">@item.ProductName</h3>
+<p class="text-accent text-lg font-bold">@string.Format("{0:N0}þ", item.Price)</p>
+</div>
+<div class="flex flex-col items-end gap-3">
+<div class="flex items-center gap-2 bg-white/10 rounded-lg p-1">
+<button class="w-8 h-8 flex items-center justify-center hover:bg-white/10 rounded">-</button>
+<input type="number" value="@item.Quantity" min="1" class="w-8 text-center bg-transparent text-white focus:outline-none"/>
+<button class="w-8 h-8 flex items-center justify-center hover:bg-white/10 rounded">+</button>
+</div>
+<button class="text-red-400 hover:text-red-500 text-sm">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+</div>
+}
+</div>
+</div>
+
+<!-- SUMMARY -->
+<div class="lg:col-span-1">
+<div class="bg-white/5 border border-white/10 rounded-lg p-6 sticky top-24">
+<h2 class="text-xl font-bold text-white mb-4">Tóm t?t ðõn hàng</h2>
+
+<div class="space-y-2 mb-4 pb-4 border-b border-white/10">
+<div class="flex justify-between text-white/70">
+<span>T?m tính</span>
+<span>@string.Format("{0:N0}þ", Model.Sum(i => i.Price * i.Quantity))</span>
+</div>
+<div class="flex justify-between text-white/70">
+<span>Phí v?n chuy?n</span>
+<span class="text-accent">Mi?n phí</span>
+</div>
+<div class="flex justify-between text-white/70">
+<span>Khuy?n m?i</span>
+<span class="text-green-400">-0þ</span>
+</div>
+</div>
+
+<div class="flex justify-between text-lg font-bold text-white mb-6">
+<span>T?ng ti?n</span>
+<span class="galaxy-gradient-text">@string.Format("{0:N0}þ", Model.Sum(i => i.Price * i.Quantity))</span>
+</div>
+
+<a href="@Url.Action("Checkout", "Home")" class="block w-full galaxy-gradient-bg text-white font-bold py-3 rounded-lg text-center hover:shadow-[0_0_20px_var(--accent)] transition-shadow mb-3">
+Ti?n hành thanh toán
+</a>
+<a href="@Url.Action("Products", "Home")" class="block w-full border border-white/20 text-white font-semibold py-2 rounded-lg text-center hover:bg-white/5 transition-colors">
+Ti?p t?c mua s?m
+</a>
+</div>
+</div>
+
+</div>
+}
+
+</main>
+
+<!-- FOOTER -->
+<footer class="bg-black border-t border-white/10 mt-16">
+<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8">
+<div class="text-center text-white/50 text-sm">
+© 2024 D&H Galaxy Tech. All rights reserved.
+</div>
+</div>
+</footer>
+
+</div>
+</body>
+</html>

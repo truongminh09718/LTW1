@@ -1,0 +1,180 @@
+@{
+    ViewBag.Title = "Danh sách s?n ph?m";
+}
+
+@model List<WebApp1.Models.Product>
+
+<!DOCTYPE html>
+<html class="dark" lang="vi">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>@ViewBag.Title</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+    <style>
+        :root {
+            --primary: #4f46e5; --secondary: #d946ef; --accent: #22d3ee; --background-dark: #000000;
+        }
+        .galaxy-gradient-text {
+            background: linear-gradient(to right, var(--secondary), var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .galaxy-gradient-bg {
+            background: linear-gradient(to right, var(--secondary), var(--primary), var(--accent));
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "var(--primary)",
+                        "secondary": "var(--secondary)",
+                        "accent": "var(--accent)",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"]
+                    },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-black font-display text-gray-300">
+<div class="relative flex min-h-screen w-full flex-col">
+
+<!-- NAVIGATION HEADER -->
+<header class="z-50 w-full border-b border-white/10 bg-black/80 backdrop-blur-md sticky top-0">
+<div class="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8 py-3">
+<nav class="flex items-center gap-8">
+<a class="text-white/80 hover:text-white text-sm font-medium transition-colors" href="@Url.Action("Products", "Home")">Danh m?c</a>
+<a class="text-white/80 hover:text-white text-sm font-medium transition-colors" href="@Url.Action("Products", "Home")">Ýu ð?i</a>
+<a class="text-white/80 hover:text-white text-sm font-medium transition-colors" href="@Url.Action("Products", "Home")">Hàng m?i</a>
+<a class="text-white/80 hover:text-white text-sm font-medium transition-colors" href="@Url.Action("About", "Home")">V? us</a>
+</nav>
+<div class="flex gap-2">
+<a href="@Url.Action("Cart", "Home")" class="flex items-center justify-center h-9 w-9 bg-white/5 hover:bg-white/10 rounded-lg transition-colors">
+<span class="material-symbols-outlined">shopping_bag</span>
+</a>
+</div>
+</div>
+</header>
+
+<main class="flex-1">
+<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
+
+<div class="mb-8">
+<h1 class="text-4xl font-bold galaxy-gradient-text mb-2">Danh sách s?n ph?m</h1>
+<p class="text-white/70">T?m s?n ph?m công ngh? hoàn h?o cho b?n</p>
+</div>
+
+<!-- FILTERS & SORT -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+
+<!-- SIDEBAR FILTERS -->
+<div class="md:col-span-1">
+<div class="bg-white/5 rounded-xl p-6 border border-white/10 sticky top-20">
+<h2 class="text-lg font-bold text-white mb-4">Danh m?c</h2>
+<div class="space-y-2">
+<a href="@Url.Action("Products", "Home")" class="block text-white/80 hover:text-accent transition-colors">T?t c? s?n ph?m</a>
+<a href="@Url.Action("Products", "Home", new { categoryId = 1 })" class="block text-white/80 hover:text-accent transition-colors">Ði?n tho?i</a>
+<a href="@Url.Action("Products", "Home", new { categoryId = 2 })" class="block text-white/80 hover:text-accent transition-colors">Máy tính</a>
+<a href="@Url.Action("Products", "Home", new { categoryId = 3 })" class="block text-white/80 hover:text-accent transition-colors">Âm thanh</a>
+<a href="@Url.Action("Products", "Home", new { categoryId = 4 })" class="block text-white/80 hover:text-accent transition-colors">Ð?ng h?</a>
+<a href="@Url.Action("Products", "Home", new { categoryId = 5 })" class="block text-white/80 hover:text-accent transition-colors">Gaming</a>
+<a href="@Url.Action("Products", "Home", new { categoryId = 6 })" class="block text-white/80 hover:text-accent transition-colors">Camera</a>
+<a href="@Url.Action("Products", "Home", new { categoryId = 7 })" class="block text-white/80 hover:text-accent transition-colors">SmartHome</a>
+</div>
+
+<h2 class="text-lg font-bold text-white mb-4 mt-6">Giá</h2>
+<div class="space-y-2 text-white/70 text-sm">
+<p>Dý?i 5 tri?u</p>
+<p>5 - 10 tri?u</p>
+<p>10 - 20 tri?u</p>
+<p>Trên 20 tri?u</p>
+</div>
+</div>
+</div>
+
+<!-- PRODUCTS GRID -->
+<div class="md:col-span-3">
+@if(Model.Count == 0)
+{
+<div class="text-center py-12">
+<span class="material-symbols-outlined text-6xl text-white/30 block mb-4">search_off</span>
+<p class="text-white/70 text-lg">Không t?m th?y s?n ph?m phù h?p</p>
+</div>
+}
+else
+{
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+@foreach(var product in Model)
+{
+<div class="bg-white/5 rounded-xl overflow-hidden group border border-white/10 hover:border-accent transition-colors">
+<a href="@Url.Action("ProductDetail", "Home", new { id = product.ProductId })">
+<div class="aspect-square bg-white/5 flex items-center justify-center p-4 overflow-hidden">
+<img class="w-full h-full object-contain group-hover:scale-110 transition-transform duration-300" src="@product.ImageUrl" alt="@product.ProductName"/>
+</div>
+</a>
+<div class="p-4">
+<h3 class="text-white font-bold text-lg mb-2 line-clamp-2">@product.ProductName</h3>
+<p class="text-white/70 text-sm mb-3 line-clamp-2">@product.Description</p>
+<div class="flex items-center gap-1 text-yellow-400 mb-3">
+@for(int i = 0; i < product.Rating; i++)
+{
+<span class="material-symbols-outlined text-sm">star</span>
+}
+</div>
+<div class="flex items-center justify-between">
+<p class="text-xl font-bold galaxy-gradient-text">@string.Format("{0:N0}þ", product.Price)</p>
+<button class="bg-primary/20 text-accent p-2 rounded-lg hover:bg-primary/30 transition-colors">
+<span class="material-symbols-outlined">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+}
+</div>
+}
+</div>
+
+</div>
+</div>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="bg-black border-t border-white/10 mt-16">
+<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="flex flex-col gap-2">
+<a class="flex items-center gap-2 text-white" href="@Url.Action("Index", "Home")">
+<span class="text-2xl font-bold galaxy-gradient-text">D&H</span>
+</a>
+<p class="text-white/60 text-sm">Công ngh? t?t nh?t, giá t?t nh?t.</p>
+</div>
+<div class="flex flex-col gap-2">
+<h3 class="font-bold text-white">Công ty</h3>
+<a class="text-white/60 hover:text-white text-sm transition-colors" href="@Url.Action("About", "Home")">V? D&H</a>
+<a class="text-white/60 hover:text-white text-sm transition-colors" href="@Url.Action("Contact", "Home")">Liên h?</a>
+</div>
+<div class="flex flex-col gap-2">
+<h3 class="font-bold text-white">H? tr?</h3>
+<p class="text-white/60 text-sm">Email: support@dh.vn</p>
+<p class="text-white/60 text-sm">Phone: 0123-456-789</p>
+</div>
+</div>
+<div class="mt-8 border-t border-white/10 pt-8 text-center text-sm text-white/50">
+© 2024 D&H Galaxy Tech
+</div>
+</div>
+</footer>
+
+</div>
+</body>
+</html>

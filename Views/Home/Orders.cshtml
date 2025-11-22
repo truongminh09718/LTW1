@@ -1,0 +1,137 @@
+@{
+    ViewBag.Title = "Ðõn hàng c?a tôi";
+}
+
+@model List<WebApp1.Models.Order>
+
+<!DOCTYPE html>
+<html class="dark" lang="vi">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>@ViewBag.Title</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+    <style>
+        :root {
+            --primary: #4f46e5;--secondary: #d946ef;--accent: #22d3ee;
+        }
+        .galaxy-gradient-text {
+            background: linear-gradient(to right, var(--secondary), var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "var(--primary)",
+                        "secondary": "var(--secondary)",
+                        "accent": "var(--accent)",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"]
+                    },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-black font-display text-gray-300">
+<div class="relative flex min-h-screen w-full flex-col">
+
+<!-- NAVIGATION HEADER -->
+<header class="z-50 w-full border-b border-white/10 bg-black/80 backdrop-blur-md sticky top-0">
+<div class="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8 py-3">
+<nav class="flex items-center gap-8">
+<a class="text-white/80 hover:text-white text-sm font-medium transition-colors" href="@Url.Action("Products", "Home")">Danh m?c</a>
+<a class="text-white/80 hover:text-white text-sm font-medium transition-colors" href="@Url.Action("Products", "Home")">Ýu ð?i</a>
+<a class="text-white/80 hover:text-white text-sm font-medium transition-colors" href="@Url.Action("Products", "Home")">Hàng m?i</a>
+<a class="text-white/80 hover:text-white text-sm font-medium transition-colors" href="@Url.Action("About", "Home")">V? us</a>
+</nav>
+<div class="flex gap-2">
+<a href="@Url.Action("Cart", "Home")" class="flex items-center justify-center h-9 w-9 bg-white/5 hover:bg-white/10 rounded-lg transition-colors">
+<span class="material-symbols-outlined">shopping_bag</span>
+</a>
+</div>
+</div>
+</header>
+
+<main class="flex-1">
+<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
+
+<h1 class="text-4xl font-bold galaxy-gradient-text mb-8">Ðõn hàng c?a tôi</h1>
+
+@if(Model.Count == 0)
+{
+<div class="text-center py-16">
+<span class="material-symbols-outlined text-6xl text-white/30 block mb-4">shopping_cart</span>
+<p class="text-white/70 text-lg">B?n chýa có ðõn hàng nào</p>
+<a href="@Url.Action("Products", "Home")" class="inline-block mt-4 text-white px-6 py-3 rounded-lg" style="background: linear-gradient(to right, var(--secondary), var(--primary), var(--accent));">Mua s?m ngay</a>
+</div>
+}
+else
+{
+<div class="space-y-4">
+@foreach(var order in Model)
+{
+<div class="bg-white/5 rounded-xl p-6 border border-white/10">
+<div class="flex items-start justify-between mb-4">
+<div>
+<p class="text-white font-semibold">Ðõn hàng #@order.OrderId</p>
+<p class="text-white/60 text-sm">@order.OrderDate.ToString("dd/MM/yyyy HH:mm")</p>
+</div>
+<span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-sm font-semibold
+@if(order.Status == "Ð? giao") {
+    <text>bg-green-500/20 text-green-400</text>
+}
+else if(order.Status == "Ðang giao") {
+    <text>bg-yellow-500/20 text-yellow-400</text>
+}
+else {
+    <text>bg-red-500/20 text-red-400</text>
+}
+">
+@order.Status
+</span>
+</div>
+
+<div class="space-y-2 mb-4 pb-4 border-b border-white/10">
+@foreach(var item in order.OrderItems)
+{
+<div class="flex justify-between text-white/70">
+<span>S?n ph?m #@item.ProductId x@item.Quantity</span>
+<span>@string.Format("{0:N0}þ", item.Price * item.Quantity)</span>
+</div>
+}
+</div>
+
+<div class="flex items-center justify-between">
+<p class="text-white">T?ng ti?n: <span class="text-xl font-bold galaxy-gradient-text">@string.Format("{0:N0}þ", order.TotalAmount)</span></p>
+<a href="#" class="text-accent hover:underline text-sm">Xem chi ti?t</a>
+</div>
+</div>
+}
+</div>
+}
+
+</div>
+</main>
+
+<!-- FOOTER -->
+<footer class="bg-black border-t border-white/10 mt-16">
+<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8">
+<div class="text-center text-white/50 text-sm">
+© 2024 D&H Galaxy Tech. All rights reserved.
+</div>
+</div>
+</footer>
+
+</div>
+</body>
+</html>

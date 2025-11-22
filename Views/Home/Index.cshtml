@@ -1,0 +1,268 @@
+﻿@{
+    ViewBag.Title = "Galaxy Tech - Tương lai của Công nghệ";
+}
+
+@model List<WebApp1.Models.Product>
+
+<!DOCTYPE html>
+<html class="dark" lang="vi">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>@ViewBag.Title</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+    <style>
+        :root {
+            --primary: #4f46e5; --secondary: #d946ef; --accent: #22d3ee; --background-dark: #000000;
+        }
+        .galaxy-gradient-text {
+            background: linear-gradient(to right, var(--secondary), var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .galaxy-gradient-bg {
+            background: linear-gradient(to right, var(--secondary), var(--primary), var(--accent));
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "var(--primary)",
+                        "secondary": "var(--secondary)",
+                        "accent": "var(--accent)",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "var(--background-dark)",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"]
+                    },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-black dark:bg-black font-display text-gray-300">
+<div class="relative flex min-h-screen w-full flex-col">
+<div class="layout-container flex h-full grow flex-col">
+
+<!-- NAVIGATION HEADER -->
+<header class="z-50 w-full border-b border-white/10 bg-black/80 backdrop-blur-md sticky top-0">
+<div class="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8 py-3">
+<nav class="flex items-center gap-8">
+<a class="text-white/80 hover:text-white text-sm font-medium transition-colors" href="@Url.Action("Products", "Home")">Danh mục</a>
+<a class="text-white/80 hover:text-white text-sm font-medium transition-colors" href="@Url.Action("Products", "Home")">Ưu đãi</a>
+<a class="text-white/80 hover:text-white text-sm font-medium transition-colors" href="@Url.Action("Products", "Home")">Hàng mới</a>
+<a class="text-white/80 hover:text-white text-sm font-medium transition-colors" href="@Url.Action("About", "Home")">Về us</a>
+</nav>
+<div class="flex gap-2">
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-9 w-9 bg-white/5 text-white/80 hover:bg-white/10 hover:text-white transition-colors">
+<span class="material-symbols-outlined text-xl">favorite</span>
+</button>
+<div class="relative flex items-center">
+<a href="@Url.Action("Cart", "Home")" class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-9 w-9 bg-white/5 text-white/80 hover:bg-white/10 hover:text-white transition-colors">
+<span class="material-symbols-outlined text-xl">shopping_bag</span>
+</a>
+<div class="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full galaxy-gradient-bg text-white text-[10px] font-bold">3</div>
+</div>
+<a href="@Url.Action("Account", "Home")" class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-9 w-9 bg-white/5 text-white/80 hover:bg-white/10 hover:text-white transition-colors ml-2">
+<span class="material-symbols-outlined text-xl">account_circle</span>
+</a>
+</div>
+</div>
+</header>
+
+<main class="flex-1">
+<!-- HERO SECTION -->
+<div class="w-full">
+<div class="flex min-h-[480px] flex-col gap-6 bg-cover bg-center bg-no-repeat items-center justify-center p-4 text-center" style='background-image: linear-gradient(rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.9) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuAcK0ZFFA-PDqwmnS567RnaHqRjakHlG0vY8ZbZhB2EFCm4oezau6LULlYvou8EO5_lruPuqEMyjhq4tKCKGFEu8A7u5A0qWQIMlDF3XYAuJsLZnzki0USQ8sI8Pl3tQceo2ksbyKUTA01mID_ib5ylO-x8Meh2zCkE2H-5E0kWLJgImySNvFHC2vVs5pUXtFQwPfLLS2-5H0xUEcXI-mWpuVZtv-b5_wC3U9-gFsDK74Wa3DvJZXZnfaY9PsWdx3O3eE4j5wbMORM");'>
+<div class="flex flex-col gap-3 pt-16">
+<h1 class="text-white text-5xl font-black leading-tight tracking-tighter galaxy-gradient-text">
+Khám phá Tương lai Công nghệ
+</h1>
+<h2 class="text-white/80 text-lg font-normal leading-normal">
+Ưu đãi độc quyền cho các thiết bị mới nhất
+</h2>
+</div>
+<a href="@Url.Action("Products", "Home")" class="inline-flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-6 text-white text-base font-bold leading-normal tracking-[0.015em] transition-all duration-300 galaxy-gradient-bg hover:shadow-[0_0_20px_var(--accent)]">
+<span class="truncate">Khám phá Bộ sưu tập</span>
+</a>
+</div>
+</div>
+
+<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 md:py-16">
+<div class="layout-content-container flex flex-col flex-1 gap-12 md:gap-16">
+
+<!-- FEATURED PRODUCTS SECTION -->
+<section class="flex flex-col gap-4">
+<h2 class="text-white text-3xl font-bold leading-tight tracking-[-0.015em] text-center galaxy-gradient-text">Sản phẩm nổi bật</h2>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+@foreach(var product in Model.Take(8))
+{
+<div class="flex flex-col bg-white/5 rounded-xl overflow-hidden group">
+<a class="flex flex-col flex-1" href="@Url.Action("ProductDetail", "Home", new { id = product.ProductId })">
+<div class="bg-white/5 aspect-square flex items-center justify-center p-4">
+<img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300" src="@product.ImageUrl" alt="@product.ProductName"/>
+</div>
+<div class="p-4 flex flex-col gap-2 flex-1">
+<h3 class="text-white text-lg font-bold">@product.ProductName</h3>
+<div class="flex items-center gap-1 text-yellow-400">
+@for(int i = 0; i < product.Rating; i++)
+{
+<span class="material-symbols-outlined text-base">star</span>
+}
+</div>
+<p class="text-xl text-white font-semibold mt-auto pt-2">@string.Format("{0:N0}₫", product.Price)</p>
+</div>
+</a>
+<button class="w-full bg-primary/20 text-accent font-bold py-3 hover:bg-primary/30 transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">add_shopping_cart</span>
+<span>Thêm vào giỏ</span>
+</button>
+</div>
+}
+</div>
+</section>
+
+<!-- CATEGORIES SECTION -->
+<section class="flex flex-col gap-4">
+<h2 class="text-white text-3xl font-bold leading-tight tracking-[-0.015em] text-center galaxy-gradient-text">Mua sắm theo danh mục</h2>
+<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6">
+<a class="flex flex-col items-center justify-center p-6 gap-4 text-center group bg-white/5 rounded-xl border border-white/10 transition-all duration-300 hover:border-accent hover:shadow-[0_0_20px_var(--accent)] hover:-translate-y-1" href="@Url.Action("Products", "Home", new { categoryId = 1 })">
+<span class="material-symbols-outlined text-5xl galaxy-gradient-text">smartphone</span>
+<p class="text-base font-semibold text-white/90 group-hover:text-white transition-colors">Điện thoại</p>
+</a>
+<a class="flex flex-col items-center justify-center p-6 gap-4 text-center group bg-white/5 rounded-xl border border-white/10 transition-all duration-300 hover:border-accent hover:shadow-[0_0_20px_var(--accent)] hover:-translate-y-1" href="@Url.Action("Products", "Home", new { categoryId = 2 })">
+<span class="material-symbols-outlined text-5xl galaxy-gradient-text">laptop_mac</span>
+<p class="text-base font-semibold text-white/90 group-hover:text-white transition-colors">Máy tính</p>
+</a>
+<a class="flex flex-col items-center justify-center p-6 gap-4 text-center group bg-white/5 rounded-xl border border-white/10 transition-all duration-300 hover:border-accent hover:shadow-[0_0_20px_var(--accent)] hover:-translate-y-1" href="@Url.Action("Products", "Home", new { categoryId = 3 })">
+<span class="material-symbols-outlined text-5xl galaxy-gradient-text">headphones</span>
+<p class="text-base font-semibold text-white/90 group-hover:text-white transition-colors">Âm thanh</p>
+</a>
+<a class="flex flex-col items-center justify-center p-6 gap-4 text-center group bg-white/5 rounded-xl border border-white/10 transition-all duration-300 hover:border-accent hover:shadow-[0_0_20px_var(--accent)] hover:-translate-y-1" href="@Url.Action("Products", "Home", new { categoryId = 4 })">
+<span class="material-symbols-outlined text-5xl galaxy-gradient-text">watch</span>
+<p class="text-base font-semibold text-white/90 group-hover:text-white transition-colors">Đồng hồ</p>
+</a>
+<a class="flex flex-col items-center justify-center p-6 gap-4 text-center group bg-white/5 rounded-xl border border-white/10 transition-all duration-300 hover:border-accent hover:shadow-[0_0_20px_var(--accent)] hover:-translate-y-1" href="@Url.Action("Products", "Home", new { categoryId = 5 })">
+<span class="material-symbols-outlined text-5xl galaxy-gradient-text">videogame_asset</span>
+<p class="text-base font-semibold text-white/90 group-hover:text-white transition-colors">Gaming</p>
+</a>
+<a class="flex flex-col items-center justify-center p-6 gap-4 text-center group bg-white/5 rounded-xl border border-white/10 transition-all duration-300 hover:border-accent hover:shadow-[0_0_20px_var(--accent)] hover:-translate-y-1" href="@Url.Action("Products", "Home", new { categoryId = 6 })">
+<span class="material-symbols-outlined text-5xl galaxy-gradient-text">camera_alt</span>
+<p class="text-base font-semibold text-white/90 group-hover:text-white transition-colors">Camera</p>
+</a>
+<a class="flex flex-col items-center justify-center p-6 gap-4 text-center group bg-white/5 rounded-xl border border-white/10 transition-all duration-300 hover:border-accent hover:shadow-[0_0_20px_var(--accent)] hover:-translate-y-1" href="@Url.Action("Products", "Home", new { categoryId = 7 })">
+<span class="material-symbols-outlined text-5xl galaxy-gradient-text">home_iot_device</span>
+<p class="text-base font-semibold text-white/90 group-hover:text-white transition-colors">SmartHome</p>
+</a>
+<a class="flex flex-col items-center justify-center p-6 gap-4 text-center group bg-white/5 rounded-xl border border-white/10 transition-all duration-300 hover:border-accent hover:shadow-[0_0_20px_var(--accent)] hover:-translate-y-1" href="@Url.Action("Products", "Home", new { categoryId = 8 })">
+<span class="material-symbols-outlined text-5xl galaxy-gradient-text">cable</span>
+<p class="text-base font-semibold text-white/90 group-hover:text-white transition-colors">Phụ kiện</p>
+</a>
+</div>
+</section>
+
+</div>
+</div>
+
+<!-- REVIEWS SECTION -->
+<section class="py-10 md:py-16 bg-black">
+<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+<div class="flex flex-col gap-10">
+<div class="text-center">
+<h2 class="text-3xl font-bold tracking-tighter sm:text-4xl galaxy-gradient-text">Đánh giá từ khách hàng</h2>
+<p class="mt-4 text-white/70">Những gì khách hàng của chúng tôi nói về trải nghiệm của họ.</p>
+</div>
+<div class="grid grid-cols-1 gap-8 md:grid-cols-3">
+<div class="flex flex-col gap-6 rounded-xl border border-white/10 bg-white/5 p-6">
+<div class="flex items-center gap-1 text-yellow-400">
+<span class="material-symbols-outlined text-base">star</span><span class="material-symbols-outlined text-base">star</span><span class="material-symbols-outlined text-base">star</span><span class="material-symbols-outlined text-base">star</span><span class="material-symbols-outlined text-base">star</span>
+</div>
+<p class="text-white/80">"Mua NebulaBook Pro tại D&H là một trải nghiệm tuyệt vời. Giao hàng nhanh, sản phẩm chất lượng cao."</p>
+<div class="mt-auto">
+<p class="font-bold text-white">Lê Minh Anh</p>
+<p class="text-sm text-white/60">Khách hàng xác minh</p>
+</div>
+</div>
+<div class="flex flex-col gap-6 rounded-xl border border-white/10 bg-white/5 p-6">
+<div class="flex items-center gap-1 text-yellow-400">
+<span class="material-symbols-outlined text-base">star</span><span class="material-symbols-outlined text-base">star</span><span class="material-symbols-outlined text-base">star</span><span class="material-symbols-outlined text-base">star</span><span class="material-symbols-outlined text-base">star_half</span>
+</div>
+<p class="text-white/80">"Rất ấn tượng với bộ sưu tập sản phẩm gaming. Tôi đã tìm thấy mọi thứ cần cho setup của mình."</p>
+<div class="mt-auto">
+<p class="font-bold text-white">Trần Quốc Tuấn</p>
+<p class="text-sm text-white/60">Game thủ</p>
+</div>
+</div>
+<div class="flex flex-col gap-6 rounded-xl border border-white/10 bg-white/5 p-6">
+<div class="flex items-center gap-1 text-yellow-400">
+<span class="material-symbols-outlined text-base">star</span><span class="material-symbols-outlined text-base">star</span><span class="material-symbols-outlined text-base">star</span><span class="material-symbols-outlined text-base">star</span><span class="material-symbols-outlined text-base">star</span>
+</div>
+<p class="text-white/80">"Dịch vụ tuyệt vời! Chiếc Drone Orion của tôi đến sớm và trong tình trạng hoàn hảo."</p>
+<div class="mt-auto">
+<p class="font-bold text-white">Nguyễn Thị Mai</p>
+<p class="text-sm text-white/60">Nhà quay phim</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="bg-black border-t border-white/10">
+<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="md:col-span-1 flex flex-col gap-4">
+<a class="flex items-center gap-2 text-white" href="@Url.Action("Index", "Home")">
+<div class="relative h-12 w-12">
+<svg class="h-full w-full" fill="none" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="galaxy-gradient-footer" x1="0" x2="1" y1="0" y2="1">
+<stop offset="0%" stop-color="#d946ef"></stop>
+<stop offset="50%" stop-color="#4f46e5"></stop>
+<stop offset="100%" stop-color="#22d3ee"></stop>
+</linearGradient>
+</defs>
+<path d="M63.3,24.5C59,25,55,27.1,52,30.2C44.4,24,35.2,21.5,26,23.3C26.1,23.3,22.2,23.8,19,27.4C14.7,32.2,14.7,40.1,19.3,46.1C19.7,46.7,20,47.3,20.4,47.8C20.6,48.2,20.8,48.5,21.1,48.9C21.8,49.9,22.6,50.9,23.4,51.8C23.6,52,23.8,52.2,24,52.4C29.6,57,35,59.8,40.2,61.5C38.6,62,37,62.7,35.6,63.6C30.2,67.2,26.4,72.7,25.9,78.9C31.5,74.9,38.1,73.5,44.2,74.6C46.8,75,49.3,75.9,51.5,77.3C52.1,77.7,52.7,78,53.2,78.4C55.7,80,58,82,60.1,84.1C60.2,84.2,60.3,84.3,60.4,84.4C60.6,84.5,60.7,84.6,60.8,84.7C61,84.9,61.1,85,61.3,85.2C61.4,85.3,61.6,85.4,61.7,85.5C61.7,85.5,61.7,85.5,61.7,85.5C62,85.5,62.3,85.5,62.6,85.4C64.6,84.7,66.4,83.8,68.1,82.8C75.2,78.5,80.5,70.9,81.4,62.1C82.1,55.5,79.5,49,74.8,44.5C70,39.9,64.2,38,58.3,39.5C62.7,34.8,65.3,29.1,63.3,24.5ZM71.2,26.2H82.5V73.8H71.2V26.2Z" fill="url(#galaxy-gradient-footer)"></path>
+</svg>
+</div>
+<span class="text-3xl font-bold tracking-wider galaxy-gradient-text">D&H</span>
+</a>
+<p class="text-white/60 text-sm">Cổng thông tin của bạn đến với công nghệ mới nhất.</p>
+</div>
+<div class="flex flex-col gap-4">
+<h3 class="font-bold text-white">Công ty</h3>
+<a class="text-white/60 hover:text-white transition-colors" href="@Url.Action("About", "Home")">Về D&H</a>
+<a class="text-white/60 hover:text-white transition-colors" href="@Url.Action("Contact", "Home")">Liên hệ</a>
+</div>
+<div class="flex flex-col gap-4">
+<h3 class="font-bold text-white">Cập nhật</h3>
+<p class="text-white/60 text-sm">Nhận các ưu đãi độc quyền qua email.</p>
+<form class="flex">
+<input class="form-input w-full rounded-l-lg bg-white/10 border-white/20 text-white placeholder:text-gray-400 focus:ring-primary focus:border-primary" placeholder="Email" type="email"/>
+<button class="px-4 rounded-r-lg hover:opacity-80 transition-opacity galaxy-gradient-bg" type="submit">
+<span class="material-symbols-outlined text-white">arrow_forward</span>
+</button>
+</form>
+</div>
+</div>
+<div class="mt-12 border-t border-white/10 pt-8 text-center text-sm text-white/50">
+© 2024 D&H Galaxy Tech. All rights reserved.
+</div>
+</div>
+</footer>
+
+</div>
+</div>
+</body>
+</html>

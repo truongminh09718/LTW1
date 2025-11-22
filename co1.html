@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html class="dark" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Galaxy Tech - Tương lai của Công nghệ</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<style type="text/tailwindcss">
+        @tailwind base;
+        @tailwind components;
+        @tailwind utilities;
+        :root {
+            --primary: #4f46e5;--secondary: #d946ef;--accent: #22d3ee;--background-dark: #000000;
+        }
+        .galaxy-gradient-text {
+            @apply bg-gradient-to-r from-secondary via-primary to-accent text-transparent bg-clip-text;
+        }
+        .galaxy-gradient-bg {
+            @apply bg-gradient-to-r from-secondary via-primary to-accent;
+        }
+    </style>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "var(--primary)",
+                        "secondary": "var(--secondary)",
+                        "accent": "var(--accent)",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "var(--background-dark)",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    dropShadow: {
+                        'galaxy-glow-primary': '0 0 8px rgba(79, 70, 229, 0.6)',
+                        'galaxy-glow-secondary': '0 0 8px rgba(217, 70, 239, 0.6)',
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-gray-300">
+<div class="relative flex min-h-screen w-full flex-col">
+<div class="layout-container flex h-full grow flex-col">
+<header class="absolute top-0 z-50 w-full border-b border-solid border-white/10 bg-background-dark/80 backdrop-blur-md">
+<div class="mx-auto flex max-w-7xl items-center justify-between whitespace-nowrap px-4 sm:px-6 lg:px-8 py-2">
+<div class="flex items-center gap-8">
+<a class="flex items-center gap-2 text-white" href="#">
+<div class="relative h-12 w-12 drop-shadow-galaxy-glow-primary transition-all duration-300 hover:drop-shadow-galaxy-glow-secondary">
+<svg class="h-full w-full" fill="none" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="galaxy-gradient" x1="0" x2="1" y1="0" y2="1">
+<stop offset="0%" stop-color="#d946ef"></stop>
+<stop offset="50%" stop-color="#4f46e5"></stop>
+<stop offset="100%" stop-color="#22d3ee"></stop>
+</linearGradient>
+</defs>
+<path d="M63.3,24.5C59,25,55,27.1,52,30.2C44.4,24,35.2,21.5,26,23.3C26.1,23.3,22.2,23.8,19,27.4C14.7,32.2,14.7,40.1,19.3,46.1C19.7,46.7,20,47.3,20.4,47.8C20.6,48.2,20.8,48.5,21.1,48.9C21.8,49.9,22.6,50.9,23.4,51.8C23.6,52,23.8,52.2,24,52.4C29.6,57,35,59.8,40.2,61.5C38.6,62,37,62.7,35.6,63.6C30.2,67.2,26.4,72.7,25.9,78.9C31.5,74.9,38.1,73.5,44.2,74.6C46.8,75,49.3,75.9,51.5,77.3C52.1,77.7,52.7,78,53.2,78.4C55.7,80,58,82,60.1,84.1C60.2,84.2,60.3,84.3,60.4,84.4C60.6,84.5,60.7,84.6,60.8,84.7C61,84.9,61.1,85,61.3,85.2C61.4,85.3,61.6,85.4,61.7,85.5C61.7,85.5,61.7,85.5,61.7,85.5C62,85.5,62.3,85.5,62.6,85.4C64.6,84.7,66.4,83.8,68.1,82.8C75.2,78.5,80.5,70.9,81.4,62.1C82.1,55.5,79.5,49,74.8,44.5C70,39.9,64.2,38,58.3,39.5C62.7,34.8,65.3,29.1,63.3,24.5ZM71.2,26.2H82.5V73.8H71.2V26.2Z" fill="url(#galaxy-gradient)"></path>
+</svg>
+</div>
+<span class="text-2xl font-bold tracking-wider galaxy-gradient-text drop-shadow-galaxy-glow-primary transition-all duration-300 hover:drop-shadow-galaxy-glow-secondary">D&amp;H</span>
+</a>
+<nav class="hidden items-center gap-8 md:flex">
+<a class="text-white/80 hover:text-white text-sm font-medium leading-normal transition-colors" href="#">Danh mục</a>
+<a class="text-white/80 hover:text-white text-sm font-medium leading-normal transition-colors" href="#">Ưu đãi</a>
+<a class="text-white/80 hover:text-white text-sm font-medium leading-normal transition-colors" href="#">Hàng mới về</a>
+<a class="text-white/80 hover:text-white text-sm font-medium leading-normal transition-colors" href="#">Thương hiệu</a>
+</nav>
+</div>
+<div class="flex flex-1 justify-end gap-2">
+<label class="hidden sm:flex flex-col min-w-40 !h-9 max-w-64">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full">
+<div class="text-gray-400 flex border-none bg-white/5 items-center justify-center pl-3 rounded-l-lg border-r-0">
+<span class="material-symbols-outlined text-base">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-white placeholder:text-gray-400 focus:outline-0 focus:ring-2 focus:ring-primary/50 border-none bg-white/5 focus:border-none h-full px-4 rounded-l-none border-l-0 pl-2 text-sm font-normal leading-normal" placeholder="Tìm kiếm sản phẩm..." value=""/>
+</div>
+</label>
+<div class="flex gap-2">
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-9 w-9 bg-white/5 text-white/80 hover:bg-white/10 hover:text-white transition-colors">
+<span class="material-symbols-outlined text-xl">favorite</span>
+</button>
+<div class="relative flex items-center">
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-9 w-9 bg-white/5 text-white/80 hover:bg-white/10 hover:text-white transition-colors">
+<span class="material-symbols-outlined text-xl">shopping_bag</span>
+</button>
+<div class="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full galaxy-gradient-bg text-white text-[10px] font-bold">3</div>
+<div class="hidden sm:flex items-center ml-2">
+<div class="flex flex-col text-right">
+<span class="text-xs text-white/70">Tổng tiền</span>
+<span class="text-sm font-semibold galaxy-gradient-text">17.250.000₫</span>
+</div>
+</div>
+</div>
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-9 w-9 bg-white/5 text-white/80 hover:bg-white/10 hover:text-white transition-colors ml-2">
+<span class="material-symbols-outlined text-xl">account_circle</span>
+</button>
+</div>
+</div>
+</div>
+</header>
+<main class="flex-1">
+<div class="w-full @container">
+<div class="flex min-h-[480px] flex-col gap-6 bg-cover bg-center bg-no-repeat @[480px]:gap-8 items-center justify-center p-4 text-center" data-alt="A futuristic image of a VR headset being worn, with abstract glowing data streams around it." style='background-image: linear-gradient(rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.9) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuAcK0ZFFA-PDqwmnS567RnaHqRjakHlG0vY8ZbZhB2EFCm4oezau6LULlYvou8EO5_lruPuqEMyjhq4tKCKGFEu8A7u5A0qWQIMlDF3XYAuJsLZnzki0USQ8sI8Pl3tQceo2ksbyKUTA01mID_ib5ylO-x8Meh2zCkE2H-5E0kWLJgImySNvFHC2vVs5pUXtFQwPfLLS2-5H0xUEcXI-mWpuVZtv-b5_wC3U9-gFsDK74Wa3DvJZXZnfaY9PsWdx3O3eE4j5wbMORM");'>
+<div class="flex flex-col gap-3 pt-16">
+<h1 class="text-white text-4xl font-black leading-tight tracking-tighter @[480px]:text-6xl @[480px]:font-black @[480px]:leading-tight @[480px]:tracking-tighter galaxy-gradient-text">
+                                        Khám phá Tương lai Công nghệ
+                                    </h1>
+<h2 class="text-white/80 text-base font-normal leading-normal @[480px]:text-lg @[480px]:font-normal @[480px]:leading-normal">
+                                        Ưu đãi độc quyền cho các thiết bị mới nhất
+                                    </h2>
+</div>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-6 text-white text-base font-bold leading-normal tracking-[0.015em] transition-all duration-300 galaxy-gradient-bg hover:shadow-[0_0_20px_var(--accent)]">
+<span class="truncate">Khám phá Bộ sưu tập</span>
+</button>
+</div>
+</div>
+<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 md:py-16">
+<div class="layout-content-container flex flex-col flex-1 gap-12 md:gap-16">
+<section class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="relative flex flex-col items-start justify-end p-8 bg-cover bg-center rounded-xl min-h-[300px] overflow-hidden group" style='background-image: linear-gradient(0deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.2) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuDRlbz9MDZJEA-AgqHqTaMEJyAsfjf0u8zwkgZ5qoFG2_S-hvgFfcvOXttShWCjFgvyfGM0HidEZtdBZ7sz_NFHOHxgGK1MwZl3XFXjdZHWAs1iHuZ_7sKMVvmalZ7LBxkI-_H0muSzDg57dFphKP-1z6Eg4_ka2GrtkOrAHRPzv2gGBBfT2FNU3ka29rDrpw0NDXjlUtYHRG2KwWi2gbxyYyUPUFgkJ_HkQ1yOpNceH57yePkCaBEoUhnjWwAmmDiTWDZ95VyUIwk");'>
+<div class="absolute inset-0 bg-gradient-to-r from-secondary/30 to-primary/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+<div class="relative z-10 flex flex-col gap-3">
+<h3 class="text-2xl font-bold text-white tracking-tight">Siêu ưu đãi Âm thanh</h3>
+<p class="text-white/80">Giảm giá đến 40% cho tai nghe và loa chọn lọc.</p>
+<a class="inline-flex items-center gap-2 mt-2 font-semibold text-accent hover:underline" href="#">
+                                    Mua ngay
+                                    <span class="material-symbols-outlined">arrow_forward</span>
+</a>
+</div>
+</div>
+<div class="relative flex flex-col items-start justify-end p-8 bg-cover bg-center rounded-xl min-h-[300px] overflow-hidden group" style='background-image: linear-gradient(0deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.2) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuDRlbz9MDZJEA-AgqHqTaMEJyAsfjf0u8zwkgZ5qoFG2_S-hvgFfcvOXttShWCjFgvyfGM0HidEZtdBZ7sz_NFHOHxgGK1MwZl3XFXjdZHWAs1iHuZ_7sKMVvmalZ7LBxkI-_H0muSzDg57dFphKP-1z6Eg4_ka2GrtkOrAHRPzv2gGBBfT2FNU3ka29rDrpw0NDXjlUtYHRG2KwWi2gbxyYyUPUFgkJ_HkQ1yOpNceH57yePkCaBEoUhnjWwAmmDiTWDZ95VyUIwk");'>
+<div class="absolute inset-0 bg-gradient-to-r from-primary/30 to-accent/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+<div class="relative z-10 flex flex-col gap-3">
+<h3 class="text-2xl font-bold text-white tracking-tight">Hàng mới về: SmartHome</h3>
+<p class="text-white/80">Khám phá những thiết bị nhà thông minh mới nhất.</p>
+<a class="inline-flex items-center gap-2 mt-2 font-semibold text-accent hover:underline" href="#">
+                                    Xem ngay
+                                    <span class="material-symbols-outlined">arrow_forward</span>
+</a>
+</div>
+</div>
+</section>
+<section class="flex flex-col gap-8">
+<h2 class="text-white text-3xl font-bold leading-tight tracking-[-0.015em] text-center galaxy-gradient-text">Mua sắm theo danh mục</h2>
+<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6">
+<a class="flex flex-col items-center justify-center p-6 gap-4 text-center group bg-white/5 rounded-xl border border-white/10 transition-all duration-300 hover:border-accent hover:shadow-[0_0_20px_var(--accent)] hover:-translate-y-1" href="#">
+<span class="material-symbols-outlined text-5xl galaxy-gradient-text">smartphone</span>
+<p class="text-base font-semibold text-white/90 group-hover:text-white transition-colors">Điện thoại thông minh</p>
+</a>
+<a class="flex flex-col items-center justify-center p-6 gap-4 text-center group bg-white/5 rounded-xl border border-white/10 transition-all duration-300 hover:border-accent hover:shadow-[0_0_20px_var(--accent)] hover:-translate-y-1" href="#">
+<span class="material-symbols-outlined text-5xl galaxy-gradient-text">laptop_mac</span>
+<p class="text-base font-semibold text-white/90 group-hover:text-white transition-colors">Máy tính &amp; Laptop</p>
+</a>
+<a class="flex flex-col items-center justify-center p-6 gap-4 text-center group bg-white/5 rounded-xl border border-white/10 transition-all duration-300 hover:border-accent hover:shadow-[0_0_20px_var(--accent)] hover:-translate-y-1" href="#">
+<span class="material-symbols-outlined text-5xl galaxy-gradient-text">headphones</span>
+<p class="text-base font-semibold text-white/90 group-hover:text-white transition-colors">Thiết bị Âm thanh</p>
+</a>
+<a class="flex flex-col items-center justify-center p-6 gap-4 text-center group bg-white/5 rounded-xl border border-white/10 transition-all duration-300 hover:border-accent hover:shadow-[0_0_20px_var(--accent)] hover:-translate-y-1" href="#">
+<span class="material-symbols-outlined text-5xl galaxy-gradient-text">watch</span>
+<p class="text-base font-semibold text-white/90 group-hover:text-white transition-colors">Đồng hồ thông minh</p>
+</a>
+<a class="flex flex-col items-center justify-center p-6 gap-4 text-center group bg-white/5 rounded-xl border border-white/10 transition-all duration-300 hover:border-accent hover:shadow-[0_0_20px_var(--accent)] hover:-translate-y-1" href="#">
+<span class="material-symbols-outlined text-5xl galaxy-gradient-text">videogame_asset</span>
+<p class="text-base font-semibold text-white/90 group-hover:text-white transition-colors">Gaming Gear</p>
+</a>
+<a class="flex flex-col items-center justify-center p-6 gap-4 text-center group bg-white/5 rounded-xl border border-white/10 transition-all duration-300 hover:border-accent hover:shadow-[0_0_20px_var(--accent)] hover:-translate-y-1" href="#">
+<span class="material-symbols-outlined text-5xl galaxy-gradient-text">camera_alt</span>
+<p class="text-base font-semibold text-white/90 group-hover:text-white transition-colors">Máy ảnh &amp; Drone</p>
+</a>
+<a class="flex flex-col items-center justify-center p-6 gap-4 text-center group bg-white/5 rounded-xl border border-white/10 transition-all duration-300 hover:border-accent hover:shadow-[0_0_20px_var(--accent)] hover:-translate-y-1" href="#">
+<span class="material-symbols-outlined text-5xl galaxy-gradient-text">home_iot_device</span>
+<p class="text-base font-semibold text-white/90 group-hover:text-white transition-colors">Nhà thông minh</p>
+</a>
+<a class="flex flex-col items-center justify-center p-6 gap-4 text-center group bg-white/5 rounded-xl border border-white/10 transition-all duration-300 hover:border-accent hover:shadow-[0_0_20px_var(--accent)] hover:-translate-y-1" href="#">
+<span class="material-symbols-outlined text-5xl galaxy-gradient-text">cable</span>
+<p class="text-base font-semibold text-white/90 group-hover:text-white transition-colors">Phụ kiện công nghệ</p>
+</a>
+</div>
+</section>
+<section class="flex flex-col gap-4">
+<h2 class="text-white text-2xl font-bold leading-tight tracking-[-0.015em] px-4">Sản phẩm nổi bật</h2>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<div class="flex flex-col bg-white/5 rounded-xl overflow-hidden group">
+<a class="flex flex-col flex-1" href="#">
+<div class="bg-white/5 aspect-square flex items-center justify-center p-4">
+<img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300" data-alt="A modern gaming console with a controller." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCx7nUaQdCOiZuFsThswGHqhzSpM43BgEcLutZQqbhrZGOinjdUFTFhM5ggzOmJ1QhuF_A1G4YHblCiari9fUIoxw47P4Ru4fxqDxGGDoWnp26xWvCcwsXBJKx_99UlQSF7ojHu61fUQsthxTAo45l05mmLG_ypS6osa2xycVvfYS6awAZW5xH0viZ_y4ccNu7h7VCMncdfU7UiYoQPNzU9qwe91CJSxWrCZdKKSId0A1a5HQH8nptn2BPv0xOgWz-xXp2hMaOXe9s"/>
+</div>
+<div class="p-4 flex flex-col gap-2 flex-1">
+<h3 class="text-white text-lg font-bold">Quantum Console X</h3>
+<div class="flex items-center gap-1 text-yellow-400">
+<span class="material-symbols-outlined text-base">star</span>
+<span class="material-symbols-outlined text-base">star</span>
+<span class="material-symbols-outlined text-base">star</span>
+<span class="material-symbols-outlined text-base">star</span>
+<span class="material-symbols-outlined text-base">star_half</span>
+</div>
+<p class="text-xl text-white font-semibold mt-auto pt-2">12.500.000₫</p>
+</div>
+</a>
+<div class="w-full relative">
+<div class="absolute bottom-full left-0 right-0 p-4 bg-background-dark/90 backdrop-blur-sm border-t border-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col gap-3">
+<div class="flex flex-col gap-2">
+<label class="text-xs font-bold text-white/70">Màu sắc</label>
+<div class="flex items-center gap-2">
+<button class="w-6 h-6 rounded-full bg-black border-2 border-primary ring-1 ring-offset-2 ring-offset-background-dark ring-primary"></button>
+<button class="w-6 h-6 rounded-full bg-white border-2 border-white/20"></button>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-xs font-bold text-white/70">Lưu trữ</label>
+<div class="flex items-center gap-2">
+<button class="text-xs px-3 py-1 rounded-md bg-primary/20 text-accent border border-primary">1TB</button>
+<button class="text-xs px-3 py-1 rounded-md bg-white/10 text-white/80 border border-white/10">2TB</button>
+</div>
+</div>
+</div>
+<button class="w-full bg-primary/20 text-accent font-bold py-3 hover:bg-primary/30 transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">add_shopping_cart</span>
+<span>Thêm vào giỏ hàng</span>
+</button>
+</div>
+</div>
+<div class="flex flex-col bg-white/5 rounded-xl overflow-hidden group">
+<a class="flex flex-col flex-1" href="#">
+<div class="bg-white/5 aspect-square flex items-center justify-center p-4">
+<img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300" data-alt="A pair of white noise-cancelling headphones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuANCvxp7XMVX4YsCzhlEla8dFdgP4XfFMr6iNxFJSN0isfuDXs9m2qpLCo9afkFkvR8FD1yYsIPVVtg62P18tPlrWTUCNbyBY3JhPxeeK1LXEDoKfzi06rOY_4pCIWood59f08xkiO11POTi29x9sK0dsxFn1ejuET24ip4R-m9KY86rdC-cieOUf3MGjzYAhcWiw9vh5QQhT6va7lkZAyPiShr9BpQnDi8oUx0UsA1ORWd-AUB-wp5MrbBTfDn5P68UHOB_fTLUow"/>
+</div>
+<div class="p-4 flex flex-col gap-2 flex-1">
+<h3 class="text-white text-lg font-bold">Aura Buds Pro</h3>
+<div class="flex items-center gap-1 text-yellow-400">
+<span class="material-symbols-outlined text-base">star</span>
+<span class="material-symbols-outlined text-base">star</span>
+<span class="material-symbols-outlined text-base">star</span>
+<span class="material-symbols-outlined text-base">star</span>
+<span class="material-symbols-outlined text-base">star</span>
+</div>
+<p class="text-xl text-white font-semibold mt-auto pt-2">6.250.000₫</p>
+</div>
+</a>
+<div class="w-full relative">
+<div class="absolute bottom-full left-0 right-0 p-4 bg-background-dark/90 backdrop-blur-sm border-t border-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col gap-3">
+<div class="flex flex-col gap-2">
+<label class="text-xs font-bold text-white/70">Màu sắc</label>
+<div class="flex items-center gap-2">
+<button class="w-6 h-6 rounded-full bg-gray-300 border-2 border-primary ring-1 ring-offset-2 ring-offset-background-dark ring-primary"></button>
+<button class="w-6 h-6 rounded-full bg-gray-800 border-2 border-white/20"></button>
+<button class="w-6 h-6 rounded-full bg-blue-400 border-2 border-white/20"></button>
+</div>
+</div>
+</div>
+<button class="w-full bg-primary/20 text-accent font-bold py-3 hover:bg-primary/30 transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">add_shopping_cart</span>
+<span>Thêm vào giỏ hàng</span>
+</button>
+</div>
+</div>
+<div class="flex flex-col bg-white/5 rounded-xl overflow-hidden group">
+<a class="flex flex-col flex-1" href="#">
+<div class="bg-white/5 aspect-square flex items-center justify-center p-4">
+<img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300" data-alt="A sleek black smartphone with a vibrant screen display." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5vtFPKi0OXp2YIDTOpq583VLZ_ObzI6QIIV0_8c7Ho1dIkzeHoEz77AmpxOEvseC0K3jFoeRCbzou377IU9-W4enpDCbFiN6Y9lSlgmMosddF5AdRvzDGpEu1lO0-1K_PqYT6dVViffIOebUSCogz3v_pLAnbbdUEBFweKXbMd93HTmLRNqSHgqBGKl8vywSFnXkCK3ZfdAPrLj9VoRFhH7e3FBrpHgn8cP09xOnzGeaJtmQ7ROiFaIFIB0jPo6f9dKwvQ0tbGSI"/>
+</div>
+<div class="p-4 flex flex-col gap-2 flex-1">
+<h3 class="text-white text-lg font-bold">Nova Phone 15</h3>
+<div class="flex items-center gap-1 text-yellow-400">
+<span class="material-symbols-outlined text-base">star</span>
+<span class="material-symbols-outlined text-base">star</span>
+<span class="material-symbols-outlined text-base">star</span>
+<span class="material-symbols-outlined text-base">star</span>
+<span class="material-symbols-outlined text-base text-gray-600">star</span>
+</div>
+<p class="text-xl text-white font-semibold mt-auto pt-2">25.000.000₫</p>
+</div>
+</a>
+<div class="w-full relative">
+<div class="absolute bottom-full left-0 right-0 p-4 bg-background-dark/90 backdrop-blur-sm border-t border-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col gap-3">
+<div class="flex flex-col gap-2">
+<label class="text-xs font-bold text-white/70">Màu sắc</label>
+<div class="flex items-center gap-2">
+<button class="w-6 h-6 rounded-full bg-gray-900 border-2 border-primary ring-1 ring-offset-2 ring-offset-background-dark ring-primary"></button>
+<button class="w-6 h-6 rounded-full bg-blue-900 border-2 border-white/20"></button>
+<button class="w-6 h-6 rounded-full bg-purple-400 border-2 border-white/20"></button>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-xs font-bold text-white/70">Lưu trữ</label>
+<div class="flex items-center gap-2">
+<button class="text-xs px-3 py-1 rounded-md bg-white/10 text-white/80 border border-white/10">128GB</button>
+<button class="text-xs px-3 py-1 rounded-md bg-primary/20 text-accent border border-primary">256GB</button>
+<button class="text-xs px-3 py-1 rounded-md bg-white/10 text-white/80 border border-white/10">512GB</button>
+</div>
+</div>
+</div>
+<button class="w-full bg-primary/20 text-accent font-bold py-3 hover:bg-primary/30 transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">add_shopping_cart</span>
+<span>Thêm vào giỏ hàng</span>
+</button>
+</div>
+</div>
+<div class="flex flex-col bg-white/5 rounded-xl overflow-hidden group">
+<a class="flex flex-col flex-1" href="#">
+<div class="bg-white/5 aspect-square flex items-center justify-center p-4">
+<img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300" data-alt="A powerful laptop open on a desk." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_-gIFqymYzFZlz9Y9MSidZ-WweHzDhOQ-8ijPio-3efgTdzdRoNlypUVa6jL8S3MweF_Wf_vKPZdaSsGNLaBdg6aTmbMpLinZQfS7XB7FJLz0OOI1Tb39_s1JBMJ0GaqmcNRL-dhELoBsXM0A_m-J4JXQKHEa6ApZxeNHGdw6oEfUPaRTsnAcXnQ4YdSda0z2WCrosn3HO39uHalp2Ch_kn5dDc3jRFg0DwpVDzHDhSgLGJU9y6N6ALNmvBFF_F3K5a-OSedc0r8"/>
+</div>
+<div class="p-4 flex flex-col gap-2 flex-1">
+<h3 class="text-white text-lg font-bold">NebulaBook Pro</h3>
+<div class="flex items-center gap-1 text-yellow-400">
+<span class="material-symbols-outlined text-base">star</span>
+<span class="material-symbols-outlined text-base">star</span>
+<span class="material-symbols-outlined text-base">star</span>
+<span class="material-symbols-outlined text-base">star</span>
+<span class="material-symbols-outlined text-base">star_half</span>
+</div>
+<p class="text-xl text-white font-semibold mt-auto pt-2">45.000.000₫</p>
+</div>
+</a>
+<div class="w-full relative">
+<div class="absolute bottom-full left-0 right-0 p-4 bg-background-dark/90 backdrop-blur-sm border-t border-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col gap-3">
+<div class="flex flex-col gap-2">
+<label class="text-xs font-bold text-white/70">Cấu hình</label>
+<div class="flex items-center gap-2">
+<button class="text-xs px-3 py-1 rounded-md bg-primary/20 text-accent border border-primary">16GB/512GB</button>
+<button class="text-xs px-3 py-1 rounded-md bg-white/10 text-white/80 border border-white/10">32GB/1TB</button>
+</div>
+</div>
+</div>
+<button class="w-full bg-primary/20 text-accent font-bold py-3 hover:bg-primary/30 transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">add_shopping_cart</span>
+<span>Thêm vào giỏ hàng</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<section class="flex flex-col gap-4">
+<h2 class="text-white text-2xl font-bold leading-tight tracking-[-0.015em] px-4">Sản phẩm mới nhất</h2>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<div class="flex flex-col bg-white/5 rounded-xl overflow-hidden group">
+<a class="flex flex-col flex-1" href="#">
+<div class="relative bg-white/5 aspect-square flex items-center justify-center p-4">
+<div class="absolute top-2 left-2 bg-accent/80 text-black text-xs font-bold px-2 py-1 rounded-full">MỚI</div>
+<img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300" data-alt="A sleek, futuristic smartwatch with a holographic display." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6la9rX7HNOoHsbbKuz9t91QRoBeSyji6_sLTF_UdcrgeBp7y4LL0BuCsaBlF_sPfEJINV_LtJJIm1gSQ2YzFBrvFDQkl3hZvvMBoqjvaY1dwGRBhhBdyUC2fXPEJzmb8PEK2X6saYbr8o4D6GGeuS6JRBgz10U55LcDDgdQXXNNf-g9pLfdFaq5w8OpIySwPVSm6gwXebQPEfI2UVdvFF3RsJCDBtFYp34Bz84JOTTiLFD7DyeimLTp5Yn0xx07-5iuO_QwCdI4s"/>
+</div>
+<div class="p-4 flex flex-col gap-2 flex-1">
+<h3 class="text-white text-lg font-bold">Đồng hồ Chronos</h3>
+<p class="text-white/70 text-sm flex-1">Đồng hồ thông minh thế hệ tiếp theo với tính năng theo dõi sức khỏe và AR.</p>
+<p class="text-xl text-white font-semibold mt-auto pt-2">8.750.000₫</p>
+</div>
+</a>
+<div class="w-full relative">
+<div class="absolute bottom-full left-0 right-0 p-4 bg-background-dark/90 backdrop-blur-sm border-t border-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col gap-3">
+<div class="flex flex-col gap-2">
+<label class="text-xs font-bold text-white/70">Màu sắc</label>
+<div class="flex items-center gap-2">
+<button class="w-6 h-6 rounded-full bg-gray-700 border-2 border-primary ring-1 ring-offset-2 ring-offset-background-dark ring-primary"></button>
+<button class="w-6 h-6 rounded-full bg-rose-400 border-2 border-white/20"></button>
+</div>
+</div>
+</div>
+<button class="w-full bg-primary/20 text-accent font-bold py-3 hover:bg-primary/30 transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">add_shopping_cart</span>
+<span>Thêm vào giỏ hàng</span>
+</button>
+</div>
+</div>
+<div class="flex flex-col bg-white/5 rounded-xl overflow-hidden group">
+<a class="flex flex-col flex-1" href="#">
+<div class="relative bg-white/5 aspect-square flex items-center justify-center p-4">
+<div class="absolute top-2 left-2 bg-accent/80 text-black text-xs font-bold px-2 py-1 rounded-full">MỚI</div>
+<img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300" data-alt="A compact and powerful drone flying over a city at dusk." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnafa-zwyKaFF6pnedyuELfjF8y4UgClvytFCIac4yGCx5kkKYxaqAQJdEgG0ZusgSgji54jt26fvrsuHWS6oj4qvErheve8JMGlhi0HjmqiRKJABM9xUW3cXtI3O7ojfn7o21oRDi8r9bCL0lgq0GACsthW83Id-NiCi9I6q9CveYQ5jOm4kkt9NIFAbk6wqKjMQbzT7oiSMi3SRWV6KCBQX0qvcVCYlzm4BuO1nIC7HpIANmYMYkGW6GBAuexCTJB-6W1PW6Hvc"/>
+</div>
+<div class="p-4 flex flex-col gap-2 flex-1">
+<h3 class="text-white text-lg font-bold">Drone Orion 4K</h3>
+<p class="text-white/70 text-sm flex-1">Ghi lại những thước phim điện ảnh tuyệt đẹp với camera 4K và cảm biến thông minh.</p>
+<p class="text-xl text-white font-semibold mt-auto pt-2">18.000.000₫</p>
+</div>
+</a>
+<div class="w-full relative">
+<button class="w-full bg-primary/20 text-accent font-bold py-3 hover:bg-primary/30 transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">add_shopping_cart</span>
+<span>Thêm vào giỏ hàng</span>
+</button>
+</div>
+</div>
+<div class="flex flex-col bg-white/5 rounded-xl overflow-hidden group">
+<a class="flex flex-col flex-1" href="#">
+<div class="relative bg-white/5 aspect-square flex items-center justify-center p-4">
+<div class="absolute top-2 left-2 bg-accent/80 text-black text-xs font-bold px-2 py-1 rounded-full">MỚI</div>
+<img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300" data-alt="A VR headset with glowing blue accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3hkwgoWYRO4kViM7oZMocpTVGqWvoCYnrOyPztd8fDLWFjzZGWbKYWL1sS16xFSyrZ3-jUVM_jBfu99TukU14Q649n0bzWZ4Kd_aKNeHAWxA8lOFo9DZfllQi5uXgbpZiMD2LU0OaaCIV9B0rUVazPYNBYJ5jOt6B6zIvfrZlIy0Yqa7-f2mBch2PsuMhrNqesx7Bf-Ma8IQmKH-ufJ1e-Hysb_dhFWwS_fIEnGl1mG7zOf5Y17UeVuVYACEU638RWd4xymMjvyM"/>
+</div>
+<div class="p-4 flex flex-col gap-2 flex-1">
+<h3 class="text-white text-lg font-bold">Visor VR 2</h3>
+<p class="text-white/70 text-sm flex-1">Trải nghiệm thực tế ảo đắm chìm với màn hình độ phân giải cao và âm thanh không gian.</p>
+<p class="text-xl text-white font-semibold mt-auto pt-2">15.000.000₫</p>
+</div>
+</a>
+<div class="w-full relative">
+<button class="w-full bg-primary/20 text-accent font-bold py-3 hover:bg-primary/30 transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">add_shopping_cart</span>
+<span>Thêm vào giỏ hàng</span>
+</button>
+</div>
+</div>
+<div class="flex flex-col bg-white/5 rounded-xl overflow-hidden group">
+<a class="flex flex-col flex-1" href="#">
+<div class="relative bg-white/5 aspect-square flex items-center justify-center p-4">
+<div class="absolute top-2 left-2 bg-accent/80 text-black text-xs font-bold px-2 py-1 rounded-full">MỚI</div>
+<img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300" data-alt="A portable smart speaker with a sleek fabric design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8ywtsxzoIyRZWmN9q_Nl8W1FhiTaqCFJPZXfbwFWVvh7GgK3Kxnx4VKJ_Uyp-pl0gAMvGNK2HH61wSyKHor1pxY6Izc41S7ml4zBbGghzSDbT4bxMklJpPWWhNZLfkrEoTokcZau1COX8cJmixHEBFJB393AqhSqdVDbBmzSHWk1Zo09PCZ3UHZX1aec9pTXi-CqnajmQi0VegpAB2_8xdRNADeQmnjY96mi5cnS8ciste942Cuam9iXgaWHpu51-RyVBTMbWdnU"/>
+</div>
+<div class="p-4 flex flex-col gap-2 flex-1">
+<h3 class="text-white text-lg font-bold">Loa thông minh Sphere</h3>
+<p class="text-white/70 text-sm flex-1">Âm thanh 360 độ lấp đầy phòng và trợ lý giọng nói tích hợp cho ngôi nhà của bạn.</p>
+<p class="text-xl text-white font-semibold mt-auto pt-2">4.500.000₫</p>
+</div>
+</a>
+<div class="w-full relative">
+<button class="w-full bg-primary/20 text-accent font-bold py-3 hover:bg-primary/30 transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">add_shopping_cart</span>
+<span>Thêm vào giỏ hàng</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<section class="py-8">
+<div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-8 items-center justify-items-center">
+<img class="opacity-50 hover:opacity-100 transition-opacity" data-alt="Logo for Brand A" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7ii56gr-BrhkLJ2UdivPZrIEZmVlcjGRYuR-bFzqMLzunFRLn4lArLUFisIiv1qKwFDH9rqsJ1zzOyq3d2unERSPR1Vh2gBauvNKSYaR4JtvW4CT8s1-y3VBtJQvAV0Baktrrnqv3qmGt8XV2RjYBUoN-BmArHI2EnCvyrD2suLRll2DfDLLphF12d87fE4RY867fC_3uMu9Ke0BKuvBylHn9-bcEq5kxO5xQnvXm5mBSx_7GQP2RrfkBkF892frlzuSfA4RmE24"/>
+<img class="opacity-50 hover:opacity-100 transition-opacity" data-alt="Logo for Brand B" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-HAUFLqG1my78EMsPSWcLF29SOlUMmJyjAS6K-oMpUAGrlsrlSKmU-wDqlTf2uXcH90pDKacKIlb3bBNXnVSmvdZjZqhdP3wkt-IJ0slbEFIZ4UxpXQpuzB2xjLEbydu9JuJrznMk97yP3t26dEpiSIxmI0MSvkDvY7nFnq4cSaai41XmaeQ8NbsH8CV7ZAGMdOVN4AANh-d12YU5FrsO1e6OmX5YXxHf5Tu0lE2CVbaM3TmPvVuqIZyIVOT_uTkNVrk2fLBaYSA"/>
+<img class="opacity-50 hover:opacity-100 transition-opacity" data-alt="Logo for Brand C" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-6vM2hIE0CEEuj2fIy8oU72UaDJbWHFS6kssLcU6tLECvJQqQ02mDuRiQOLnviY6r8TU0ULO1caPqU6n6oauh_aANW4tZNM-QejBohCBxl981bugWSuoxVuWpHqmkam8nMP7b_4I-xO0WyED-MvcfkNhuO8bqakDs0ME3m5_NeI5B0QK4hgZD_dNhBIWjKQVuiYOolQL4rwUozHykgV58APSoWG9SrtsIxrRsbEN0QN4qiDfEe7mGO7LXXiwD_ztaoe9MPAngDIE"/>
+<img class="opacity-50 hover:opacity-100 transition-opacity" data-alt="Logo for Brand D" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAukD5MnB8H9jbnkp2gncqKDzcJJo1Zpb3T8AVKT7EI6L4gW9zbsD63I3P81bOJydKYn6xSZ29ERTTUEie8o2jkyfgFGm1z_z2IqvbJsBh6a7id1pzivXgXVTrtdMohBd6S4njKP-xLyTX9MgvrgQLAETLBwvgmTB3k2cIeX2v74rpTdqreR7UBkfaq8tIjCQsao3fb0_G8UREvlZQPpUM4EqHOrSPcE7BwFrAxKgmZOz_t9VuOdC-UoE2oHIF99mpRYPVG7CZ1CgY"/>
+<img class="opacity-50 hover:opacity-100 transition-opacity" data-alt="Logo for Brand E" src="https://lh3.googleusercontent.com/aida-public/AB6AXuATMWDeLQzCWO_Pum8nVwFLkkTiTGoFyzAGa6uEq_9Xi3m8TOPx1BHX--1cLQXu58y675kXvLqBfWo__lZ7tewxEs24GQ4W_s7BKZBEIeLqVhMSK6DEBkKqzn9u3zzU0lfitP_w68nRSMQkcqAcaZa5yZxotf2BWX4EmAvUIR4ybdAezKTGENdhxLOQzUtVXvZwC5eXYds0aEiqFi8-SqtvD_WV2kqFgJWFqlJl4MophSEgFe2yWlQ8NvSLU91JZjGqMnZYhYEPlCM"/>
+<img class="opacity-50 hover:opacity-100 transition-opacity" data-alt="Logo for Brand F" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAuGveRISLN3aKnInACXwdn_RaUciU4XafRQ-TPTd_ad7pRtnlhzovGVd7oIE24eSFhPcCPDQfEU3O0h5LNS2-RCsheix9gMKlwLYBp-4PXEIEQeIsRw_FNaBOgEZHMIDJrPzDTD5NjL-vf1JTs5zi3nsNVUjRHbjXpS67O2OjVHhzpMSwmM9J3nKZ8GEr6v4TqFzfI-SHq6penbGHfnTjOaHX9VI2QhwBowkFZr6IqtfQ-stXkqzhJY0q_VLY97clVhi9OQq21mCE"/>
+</div>
+</section>
+</div>
+</div>
+<section class="py-10 md:py-16">
+<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+<div class="flex flex-col gap-10">
+<div class="text-center">
+<h2 class="text-3xl font-bold tracking-tighter sm:text-4xl galaxy-gradient-text">Đánh giá từ khách hàng</h2>
+<p class="mt-4 text-white/70">Những gì khách hàng của chúng tôi nói về trải nghiệm của họ.</p>
+</div>
+<div class="grid grid-cols-1 gap-8 md:grid-cols-3">
+<div class="flex flex-col gap-6 rounded-xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm">
+<div class="flex items-center gap-1 text-yellow-400">
+<span class="material-symbols-outlined text-base">star</span><span class="material-symbols-outlined text-base">star</span><span class="material-symbols-outlined text-base">star</span><span class="material-symbols-outlined text-base">star</span><span class="material-symbols-outlined text-base">star</span>
+</div>
+<p class="text-white/80">"Mua NebulaBook Pro tại D&amp;H là một trải nghiệm tuyệt vời. Giao hàng nhanh, sản phẩm chất lượng cao và dịch vụ khách hàng rất hữu ích. Chắc chắn sẽ quay lại!"</p>
+<div class="mt-auto">
+<p class="font-bold text-white">Lê Minh Anh</p>
+<p class="text-sm text-white/60">Khách hàng đã xác minh</p>
+</div>
+</div>
+<div class="flex flex-col gap-6 rounded-xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm">
+<div class="flex items-center gap-1 text-yellow-400">
+<span class="material-symbols-outlined text-base">star</span><span class="material-symbols-outlined text-base">star</span><span class="material-symbols-outlined text-base">star</span><span class="material-symbols-outlined text-base">star</span><span class="material-symbols-outlined text-base">star_half</span>
+</div>
+<p class="text-white/80">"Rất ấn tượng với bộ sưu tập sản phẩm gaming. Tôi đã tìm thấy mọi thứ mình cần cho dàn máy của mình. Trang web dễ điều hướng và giá cả cạnh tranh."</p>
+<div class="mt-auto">
+<p class="font-bold text-white">Trần Quốc Tuấn</p>
+<p class="text-sm text-white/60">Game thủ &amp; Khách hàng trung thành</p>
+</div>
+</div>
+<div class="flex flex-col gap-6 rounded-xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm">
+<div class="flex items-center gap-1 text-yellow-400">
+<span class="material-symbols-outlined text-base">star</span><span class="material-symbols-outlined text-base">star</span><span class="material-symbols-outlined text-base">star</span><span class="material-symbols-outlined text-base">star</span><span class="material-symbols-outlined text-base">star</span>
+</div>
+<p class="text-white/80">"Dịch vụ tuyệt vời! Chiếc Drone Orion của tôi đến sớm hơn dự kiến và trong tình trạng hoàn hảo. Đội ngũ hỗ trợ đã nhanh chóng trả lời câu hỏi của tôi."</p>
+<div class="mt-auto">
+<p class="font-bold text-white">Nguyễn Thị Mai</p>
+<p class="text-sm text-white/60">Nhà quay phim</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="bg-black/80 border-t border-white/10">
+<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="md:col-span-1 flex flex-col gap-4">
+<a class="flex items-center gap-2 text-white" href="#">
+<div class="relative h-12 w-12 drop-shadow-galaxy-glow-primary">
+<svg class="h-full w-full" fill="none" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="galaxy-gradient-footer" x1="0" x2="1" y1="0" y2="1">
+<stop offset="0%" stop-color="#d946ef"></stop>
+<stop offset="50%" stop-color="#4f46e5"></stop>
+<stop offset="100%" stop-color="#22d3ee"></stop>
+</linearGradient>
+</defs>
+<path d="M63.3,24.5C59,25,55,27.1,52,30.2C44.4,24,35.2,21.5,26,23.3C26.1,23.3,22.2,23.8,19,27.4C14.7,32.2,14.7,40.1,19.3,46.1C19.7,46.7,20,47.3,20.4,47.8C20.6,48.2,20.8,48.5,21.1,48.9C21.8,49.9,22.6,50.9,23.4,51.8C23.6,52,23.8,52.2,24,52.4C29.6,57,35,59.8,40.2,61.5C38.6,62,37,62.7,35.6,63.6C30.2,67.2,26.4,72.7,25.9,78.9C31.5,74.9,38.1,73.5,44.2,74.6C46.8,75,49.3,75.9,51.5,77.3C52.1,77.7,52.7,78,53.2,78.4C55.7,80,58,82,60.1,84.1C60.2,84.2,60.3,84.3,60.4,84.4C60.6,84.5,60.7,84.6,60.8,84.7C61,84.9,61.1,85,61.3,85.2C61.4,85.3,61.6,85.4,61.7,85.5C61.7,85.5,61.7,85.5,61.7,85.5C62,85.5,62.3,85.5,62.6,85.4C64.6,84.7,66.4,83.8,68.1,82.8C75.2,78.5,80.5,70.9,81.4,62.1C82.1,55.5,79.5,49,74.8,44.5C70,39.9,64.2,38,58.3,39.5C62.7,34.8,65.3,29.1,63.3,24.5ZM71.2,26.2H82.5V73.8H71.2V26.2Z" fill="url(#galaxy-gradient-footer)"></path>
+</svg>
+</div>
+<span class="text-3xl font-bold tracking-wider galaxy-gradient-text drop-shadow-galaxy-glow-primary">D&amp;H</span>
+</a>
+<p class="text-white/60 text-sm">Cổng thông tin của bạn đến với những công nghệ mới nhất và tuyệt vời nhất.</p>
+</div>
+<div class="flex flex-col gap-4">
+<h3 class="font-bold text-white">Thông tin công ty</h3>
+<a class="text-white/60 hover:text-white transition-colors" href="#">Về chúng tôi</a>
+<a class="text-white/60 hover:text-white transition-colors" href="#">Tuyển dụng</a>
+<a class="text-white/60 hover:text-white transition-colors" href="#">Báo chí</a>
+</div>
+<div class="flex flex-col gap-4">
+<h3 class="font-bold text-white">Luôn cập nhật</h3>
+<p class="text-white/60 text-sm">Tham gia bản tin của chúng tôi để nhận các ưu đãi độc quyền.</p>
+<form class="flex">
+<input class="form-input w-full rounded-l-lg bg-white/10 border-white/20 text-white placeholder:text-gray-400 focus:ring-primary focus:border-primary" placeholder="Nhập email của bạn" type="email"/>
+<button class="px-4 rounded-r-lg hover:opacity-80 transition-opacity galaxy-gradient-bg" type="submit">
+<span class="material-symbols-outlined text-white">arrow_forward</span>
+</button>
+</form>
+</div>
+</div>
+<div class="mt-12 border-t border-white/10 pt-8 text-center text-sm text-white/50">
+                        © 2024 D&amp;H. Đã đăng ký bản quyền.
+                    </div>
+</div>
+</footer>
+</div>
+</div>
+</body></html>

@@ -1,0 +1,161 @@
+@{
+    ViewBag.Title = "Tài kho?n c?a tôi";
+}
+
+<!DOCTYPE html>
+<html class="dark" lang="vi">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>@ViewBag.Title</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+    <style>
+        :root {
+            --primary: #4f46e5;--secondary: #d946ef;--accent: #22d3ee;
+        }
+        .galaxy-gradient-text {
+            background: linear-gradient(to right, var(--secondary), var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .galaxy-gradient-bg {
+            background: linear-gradient(to right, var(--secondary), var(--primary), var(--accent));
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "var(--primary)",
+                        "secondary": "var(--secondary)",
+                        "accent": "var(--accent)",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"]
+                    },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-black font-display text-gray-300">
+<div class="relative flex min-h-screen w-full flex-col">
+
+<!-- NAVIGATION HEADER -->
+<header class="z-50 w-full border-b border-white/10 bg-black/80 backdrop-blur-md sticky top-0">
+<div class="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8 py-3">
+<nav class="flex items-center gap-8">
+<a class="text-white/80 hover:text-white text-sm font-medium transition-colors" href="@Url.Action("Products", "Home")">Danh m?c</a>
+<a class="text-white/80 hover:text-white text-sm font-medium transition-colors" href="@Url.Action("Products", "Home")">Ýu ð?i</a>
+<a class="text-white/80 hover:text-white text-sm font-medium transition-colors" href="@Url.Action("Products", "Home")">Hàng m?i</a>
+<a class="text-white/80 hover:text-white text-sm font-medium transition-colors" href="@Url.Action("About", "Home")">V? us</a>
+</nav>
+<div class="flex gap-2">
+<a href="@Url.Action("Cart", "Home")" class="flex items-center justify-center h-9 w-9 bg-white/5 hover:bg-white/10 rounded-lg transition-colors">
+<span class="material-symbols-outlined">shopping_bag</span>
+</a>
+</div>
+</div>
+</header>
+
+<main class="flex-1">
+<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
+
+<h1 class="text-4xl font-bold galaxy-gradient-text mb-8">Tài kho?n c?a tôi</h1>
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+<!-- SIDEBAR -->
+<div class="md:col-span-1">
+<div class="bg-white/5 rounded-xl p-6 border border-white/10 sticky top-24">
+<div class="flex items-center gap-4 mb-6">
+<div class="w-16 h-16 bg-gradient-to-br from-accent to-primary rounded-full"></div>
+<div>
+<p class="text-white font-bold">Nguy?n Vãn A</p>
+<p class="text-white/60 text-sm">nguyenvana@gmail.com</p>
+</div>
+</div>
+
+<nav class="space-y-2">
+<a href="#" class="block px-4 py-2 bg-accent/20 text-accent rounded-lg font-semibold">Thông tin cá nhân</a>
+<a href="#" class="block px-4 py-2 text-white/80 hover:bg-white/10 rounded-lg">Ð?a ch? giao hàng</a>
+<a href="@Url.Action("Orders", "Home")" class="block px-4 py-2 text-white/80 hover:bg-white/10 rounded-lg">Ðõn hàng</a>
+<a href="#" class="block px-4 py-2 text-white/80 hover:bg-white/10 rounded-lg">Yêu thích</a>
+<a href="#" class="block px-4 py-2 text-white/80 hover:bg-white/10 rounded-lg">Cài ð?t</a>
+<button class="w-full mt-4 px-4 py-2 border border-red-500 text-red-500 hover:bg-red-500/10 rounded-lg transition-colors">
+Ðãng xu?t
+</button>
+</nav>
+</div>
+</div>
+
+<!-- CONTENT -->
+<div class="md:col-span-2">
+<div class="bg-white/5 rounded-xl p-6 border border-white/10">
+<h2 class="text-2xl font-bold text-white mb-6">Thông tin cá nhân</h2>
+
+<form class="space-y-4">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div>
+<label class="block text-white text-sm font-semibold mb-2">H?</label>
+<input type="text" value="Nguy?n" class="w-full px-4 py-2 bg-white/5 border border-white/10 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-primary"/>
+</div>
+<div>
+<label class="block text-white text-sm font-semibold mb-2">Tên</label>
+<input type="text" value="Vãn A" class="w-full px-4 py-2 bg-white/5 border border-white/10 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-primary"/>
+</div>
+</div>
+
+<div>
+<label class="block text-white text-sm font-semibold mb-2">Email</label>
+<input type="email" value="nguyenvana@gmail.com" class="w-full px-4 py-2 bg-white/5 border border-white/10 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-primary"/>
+</div>
+
+<div>
+<label class="block text-white text-sm font-semibold mb-2">S? ði?n tho?i</label>
+<input type="tel" value="0987-654-321" class="w-full px-4 py-2 bg-white/5 border border-white/10 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-primary"/>
+</div>
+
+<div>
+<label class="block text-white text-sm font-semibold mb-2">Ngày sinh</label>
+<input type="date" value="1990-01-15" class="w-full px-4 py-2 bg-white/5 border border-white/10 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-primary"/>
+</div>
+
+<div>
+<label class="block text-white text-sm font-semibold mb-2">Gi?i tính</label>
+<select class="w-full px-4 py-2 bg-white/5 border border-white/10 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-primary">
+<option class="bg-black">Nam</option>
+<option class="bg-black">N?</option>
+<option class="bg-black">Khác</option>
+</select>
+</div>
+
+<button type="submit" class="w-full galaxy-gradient-bg text-white font-bold py-3 rounded-lg hover:shadow-[0_0_20px_var(--accent)] transition-shadow">
+Lýu thay ð?i
+</button>
+</form>
+</div>
+</div>
+
+</div>
+
+</div>
+</main>
+
+<!-- FOOTER -->
+<footer class="bg-black border-t border-white/10 mt-16">
+<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8">
+<div class="text-center text-white/50 text-sm">
+© 2024 D&H Galaxy Tech. All rights reserved.
+</div>
+</div>
+</footer>
+
+</div>
+</body>
+</html>
